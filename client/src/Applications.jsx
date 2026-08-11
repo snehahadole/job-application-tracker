@@ -22,11 +22,14 @@ function Applications({ onBack, selectedStatus }) {
     const token = localStorage.getItem('token')
 
     try {
-      const response = await fetch('http://localhost:5000/api/applications', {
-        headers: {
-          Authorization: `Bearer ${token}`
+      const response = await fetch(
+        'https://job-application-tracker-xg2r.onrender.com/api/applications',
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
         }
-      })
+      )
 
       const data = await response.json()
 
@@ -57,23 +60,26 @@ function Applications({ onBack, selectedStatus }) {
     const token = localStorage.getItem('token')
 
     try {
-      const response = await fetch('http://localhost:5000/api/applications', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          companyName,
-          jobTitle,
-          location,
-          jobType,
-          status,
-          applicationDate,
-          jobLink,
-          notes
-        })
-      })
+      const response = await fetch(
+        'https://job-application-tracker-xg2r.onrender.com/api/applications',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            companyName,
+            jobTitle,
+            location,
+            jobType,
+            status,
+            applicationDate,
+            jobLink,
+            notes
+          })
+        }
+      )
 
       const data = await response.json()
 
@@ -109,7 +115,7 @@ function Applications({ onBack, selectedStatus }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/applications/${editingId}`,
+        `https://job-application-tracker-xg2r.onrender.com/api/applications/${editingId}`,
         {
           method: 'PUT',
           headers: {
@@ -148,7 +154,7 @@ function Applications({ onBack, selectedStatus }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/applications/${id}`,
+        `https://job-application-tracker-xg2r.onrender.com/api/applications/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -285,3 +291,4 @@ function Applications({ onBack, selectedStatus }) {
 }
 
 export default Applications
+

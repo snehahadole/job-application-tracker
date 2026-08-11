@@ -17,17 +17,20 @@ function App() {
     e.preventDefault()
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/signup', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          password
-        })
-      })
+      const response = await fetch(
+        'https://job-application-tracker-xg2r.onrender.com/api/auth/signup',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            password
+          })
+        }
+      )
 
       const data = await response.json()
 
@@ -49,22 +52,27 @@ function App() {
     e.preventDefault()
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          email,
-          password
-        })
-      })
+      const response = await fetch(
+        'https://job-application-tracker-xg2r.onrender.com/api/auth/login',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email,
+            password
+          })
+        }
+      )
 
       const data = await response.json()
 
       if (response.ok) {
         alert('Login successful')
+
         localStorage.setItem('token', data.token)
+
         setEmail('')
         setPassword('')
         setShowDashboard(true)
@@ -108,9 +116,14 @@ function App() {
     return (
       <div className="app">
         <div className="login-box">
-          <img src="/logo.png" alt="Job Application Tracker" className="login-logo" />
-            <h1>Create Account</h1>
-            <p>Join Job Application Tracker</p>
+          <img
+            src="/logo.png"
+            alt="Job Application Tracker"
+            className="login-logo"
+          />
+
+          <h1>Create Account</h1>
+          <p>Join Job Application Tracker</p>
 
           <form onSubmit={handleSignup}>
             <input
@@ -151,8 +164,13 @@ function App() {
   return (
     <div className="app">
       <div className="login-box">
-        <img src="/logo.png" alt="Job Application Tracker" className="login-logo" />
-         <h1>Job Application Tracker</h1>
+        <img
+          src="/logo.png"
+          alt="Job Application Tracker"
+          className="login-logo"
+        />
+
+        <h1>Job Application Tracker</h1>
         <p>Sign in to manage your job applications</p>
 
         <form onSubmit={handleLogin}>
@@ -185,3 +203,4 @@ function App() {
 }
 
 export default App
+
